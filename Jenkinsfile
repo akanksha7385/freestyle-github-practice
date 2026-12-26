@@ -11,7 +11,7 @@ pipeline {
 
         stage('Build') {
             steps {
-                echo 'Application build started'
+                echo 'Application build started from webhook'
             }
         }
 
