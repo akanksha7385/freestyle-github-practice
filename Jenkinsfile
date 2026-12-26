@@ -33,7 +33,17 @@ pipeline {
                 echo 'Application deployed successfully'
             }
         }
+        stage('Deploy') {
+            steps {
+                echo 'Application deployed successfully'
+            }
+        }
 
+        stage('Environment Selection') {
+            steps {
+                echo "Selected Environment: ${params.ENVIRONMENT}"
+            }
+        }
         stage('Credentials Practice') {
             steps {
                 withCredentials([usernamePassword(
