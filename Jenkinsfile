@@ -34,7 +34,7 @@ pipeline {
         stage('Credentials Practice') {
             steps {
                 withCredentials([usernamePassword(
-                    credentialsId: 'github-practice-credentials',
+                    credentialsId: 'akanksha01',
                     usernameVariable: 'MY_USER',
                     passwordVariable: 'MY_PASSWORD'
                 )]) {
