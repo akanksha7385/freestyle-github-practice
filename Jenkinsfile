@@ -1,5 +1,6 @@
 
 
+```groovy
 pipeline {
     agent any
 
@@ -57,6 +58,21 @@ pipeline {
             }
         }
 
+        // NEW STAGE 1: Create artifact
+        stage('Create Artifact') {
+            steps {
+                sh 'echo "Jenkins Artifact Practice" > build-info.txt'
+                echo 'Artifact file created successfully'
+            }
+        }
+
+        // NEW STAGE 2: Archive artifact
+        stage('Archive Artifact') {
+            steps {
+                archiveArtifacts artifacts: 'build-info.txt', fingerprint: true
+            }
+        }
+
         stage('Deploy to DEV') {
             when {
                 expression {
@@ -105,3 +121,4 @@ pipeline {
         }
     }
 }
+```
