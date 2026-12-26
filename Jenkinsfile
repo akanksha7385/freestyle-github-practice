@@ -1,7 +1,9 @@
 
+
 pipeline {
     agent any
- parameters {
+
+    parameters {
         choice(
             name: 'ENVIRONMENT',
             choices: ['dev', 'qa', 'prod'],
@@ -33,17 +35,7 @@ pipeline {
                 echo 'Application deployed successfully'
             }
         }
-        stage('Deploy') {
-            steps {
-                echo 'Application deployed successfully'
-            }
-        }
 
-        stage('Environment Selection') {
-            steps {
-                echo "Selected Environment: ${params.ENVIRONMENT}"
-            }
-        }
         stage('Credentials Practice') {
             steps {
                 withCredentials([usernamePassword(
@@ -58,16 +50,22 @@ pipeline {
                 }
             }
         }
-           stage('Environment Variables') {
-    steps {
-        sh '''
-            echo "Job Name: $JOB_NAME"
-            echo "Build Number: $BUILD_NUMBER"
-            echo "Build URL: $BUILD_URL"
-            echo "Workspace: $WORKSPACE"
-        '''
-    }
-} 
+
+        stage('Environment Variables') {
+            steps {
+                sh '''
+                    echo "Job Name: $JOB_NAME"
+                    echo "Build Number: $BUILD_NUMBER"
+                    echo "Build URL: $BUILD_URL"
+                    echo "Workspace: $WORKSPACE"
+                '''
+            }
+        }
+
+        stage('Environment Selection') {
+            steps {
+                echo "Selected Environment: ${params.ENVIRONMENT}"
+            }
         }
     }
-
+}
