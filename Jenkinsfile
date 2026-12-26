@@ -12,6 +12,7 @@ pipeline {
     }
 
     stages {
+
         stage('Checkout') {
             steps {
                 echo 'Checking out source code'
@@ -20,19 +21,13 @@ pipeline {
 
         stage('Build') {
             steps {
-                echo 'Application build started from webhook 3'
+                echo 'Application build started'
             }
         }
 
         stage('Test') {
             steps {
                 echo 'Application testing started'
-            }
-        }
-
-        stage('Deploy') {
-            steps {
-                echo 'Application deployed successfully'
             }
         }
 
@@ -62,10 +57,51 @@ pipeline {
             }
         }
 
-        stage('Environment Selection') {
-            steps {
-                echo "Selected Environment: ${params.ENVIRONMENT}"
+        stage('Deploy to DEV') {
+            when {
+                expression {
+                    params.ENVIRONMENT == 'dev'
+                }
             }
+            steps {
+                echo 'Deploying application to DEV environment'
+            }
+        }
+
+        stage('Deploy to QA') {
+            when {
+                expression {
+                    params.ENVIRONMENT == 'qa'
+                }
+            }
+            steps {
+                echo 'Deploying application to QA environment'
+            }
+        }
+
+        stage('Deploy to PROD') {
+            when {
+                expression {
+                    params.ENVIRONMENT == 'prod'
+                }
+            }
+            steps {
+                echo 'Deploying application to PROD environment'
+            }
+        }
+    }
+
+    post {
+        success {
+            echo 'Pipeline completed successfully!'
+        }
+
+        failure {
+            echo 'Pipeline failed!'
+        }
+
+        always {
+            echo 'Pipeline execution finished.'
         }
     }
 }
